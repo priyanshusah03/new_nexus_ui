@@ -1,0 +1,856 @@
+/* =====================================================================
+   TVB NEXUS SCALE — AUTH PAGE SCOPED STYLES
+   Luminous Pantone Aquasmix + Aqueous Light Theme
+===================================================================== */
+html {
+  scrollbar-gutter: stable;
+  overflow-y: auto;
+}
+
+body {
+  overflow-y: auto;
+}
+
+.tvb-auth-root {
+  --aqua-primary: #4CC9C0;
+  --aqua-light: #72DDD5;
+  --aqua-bright: #A9EFE9;
+  --aqua-mid: #24A99F;
+  --aqua-deep: #0E7C7B;
+  --aqua-dark: #0B5E5D;
+
+  --aqueous-1: #F3FBFB;
+  --aqueous-2: #EBF9F8;
+  --aqueous-3: #DDF4F2;
+  --aqueous-4: #CEEFEC;
+
+  --aqua-soft: rgba(76, 201, 192, 0.14);
+  --aqua-border: rgba(76, 201, 192, 0.36);
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.92);
+
+  --ink: #0F292B;
+  --ink-secondary: #2B4C4F;
+  --muted: #4C6F72;
+
+  --error-bg: rgba(185, 28, 28, 0.08);
+  --error-border: rgba(185, 28, 28, 0.28);
+  --error-text: #991B1B;
+
+  --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 14% 18%, rgba(114, 221, 213, 0.28), transparent 46%),
+    radial-gradient(circle at 84% 52%, rgba(76, 201, 192, 0.24), transparent 52%),
+    radial-gradient(circle at 46% 88%, rgba(169, 239, 233, 0.32), transparent 50%),
+    linear-gradient(145deg, var(--aqueous-1) 0%, var(--aqueous-2) 38%, var(--aqueous-3) 72%, var(--aqueous-4) 100%);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  z-index: 10;
+}
+
+.tvb-auth-root *,
+.tvb-auth-root *::before,
+.tvb-auth-root *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tvb-auth-root h1,
+.tvb-auth-root h2,
+.tvb-auth-root p {
+  margin: 0;
+}
+
+/* =====================================================================
+   60FPS HTML5 CANVAS BACKGROUND STAGE
+===================================================================== */
+.tvb-auth-root .holo-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.tvb-auth-root .holo-ambient-glow {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  width: 780px;
+  height: 780px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(169, 239, 233, 0.42) 0%,
+    rgba(114, 221, 213, 0.22) 42%,
+    rgba(76, 201, 192, 0.08) 64%,
+    transparent 74%
+  );
+  filter: blur(28px);
+  animation: tvbAmbientBreathe 8s var(--ease) infinite alternate;
+}
+
+@keyframes tvbAmbientBreathe {
+  0% { transform: translateY(-50%) scale(0.97); opacity: 0.85; }
+  100% { transform: translateY(-50%) scale(1.04); opacity: 1; }
+}
+
+.tvb-auth-root #holoCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =====================================================================
+   SYMMETRICAL CENTER-BALANCED SPLIT CONTAINER
+===================================================================== */
+.tvb-auth-root .onboarding-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(72px, 11vh, 116px) 5vw 48px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(340px, 430px) minmax(340px, 440px);
+  justify-content: space-between;
+  align-items: start;
+  gap: clamp(48px, 7vw, 110px);
+}
+
+/* =====================================================================
+   LEFT COLUMN — FRAMELESS FLOATING LIQUID-GLASS AUTH CONTROLS
+===================================================================== */
+.tvb-auth-root .auth-column {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Segmented Pill Switcher */
+.tvb-auth-root .mode-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 10px 26px -10px rgba(14, 124, 123, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  margin-bottom: 14px;
+}
+
+.tvb-auth-root .mode-tab {
+  border: none;
+  background: transparent;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 320ms var(--ease);
+}
+
+.tvb-auth-root .mode-tab:hover:not(.active) {
+  color: var(--ink);
+}
+
+.tvb-auth-root .mode-tab.active {
+  background: linear-gradient(135deg, #4CC9C0 0%, #169E95 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 8px 20px rgba(22, 158, 149, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* 2. Role Strip Pill Bar */
+.tvb-auth-root .role-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 10px 24px -10px rgba(14, 124, 123, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  margin-bottom: 22px;
+}
+
+.tvb-auth-root .role-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  min-width: 0;
+}
+
+.tvb-auth-root .role-strip-left strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.tvb-auth-root .role-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--aqua-soft);
+  border: 1px solid var(--aqua-border);
+  color: var(--aqua-deep);
+  flex-shrink: 0;
+}
+
+.tvb-auth-root .change-role-btn {
+  border: 1px solid var(--aqua-border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--aqua-deep);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 220ms var(--ease);
+}
+
+.tvb-auth-root .change-role-btn:hover {
+  background: var(--aqua-soft);
+  border-color: var(--aqua-primary);
+  transform: translateY(-1px);
+}
+
+/* Form Panel Transitions */
+.tvb-auth-root .auth-panel {
+  display: none;
+  animation: tvbPanelFadeIn 320ms var(--ease) forwards;
+}
+
+.tvb-auth-root .auth-panel.active {
+  display: block;
+}
+
+@keyframes tvbPanelFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tvb-auth-root .eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--aqua-deep);
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.tvb-auth-root .auth-heading {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.tvb-auth-root .auth-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* Frosted Glass Buttons & Inputs */
+.tvb-auth-root .glass-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow:
+    0 8px 20px -10px rgba(14, 124, 123, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: all 240ms var(--ease);
+}
+
+.tvb-auth-root .glass-btn:hover:not(:disabled) {
+  border-color: var(--aqua-primary);
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 24px -10px rgba(36, 169, 159, 0.24);
+}
+
+.tvb-auth-root .glass-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tvb-auth-root .glass-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.tvb-auth-root .divider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: lowercase;
+}
+
+.tvb-auth-root .divider-row::before,
+.tvb-auth-root .divider-row::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(14, 124, 123, 0.22), transparent);
+}
+
+.tvb-auth-root .field-group {
+  margin-bottom: 13px;
+}
+
+.tvb-auth-root .field-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.tvb-auth-root .field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+
+.tvb-auth-root .field-header .field-label {
+  margin-bottom: 0;
+}
+
+.tvb-auth-root .field-optional {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tvb-auth-root .field-helper {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: -2px;
+  margin-bottom: 7px;
+}
+
+.tvb-auth-root .glass-input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  outline: none;
+  box-shadow:
+    0 6px 18px -10px rgba(14, 124, 123, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: border-color 220ms var(--ease), box-shadow 220ms var(--ease), background 220ms var(--ease);
+}
+
+.tvb-auth-root .glass-input::placeholder {
+  color: rgba(76, 111, 114, 0.65);
+}
+
+.tvb-auth-root .glass-input:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--aqua-primary);
+  box-shadow:
+    0 0 0 3.5px rgba(76, 201, 192, 0.24),
+    0 8px 20px -10px rgba(14, 124, 123, 0.18);
+}
+
+.tvb-auth-root .glass-input.is-invalid {
+  border-color: rgba(185, 28, 28, 0.55);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+}
+
+.tvb-auth-root .code-input {
+  letter-spacing: 0.55em;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Inline Error Banner */
+.tvb-auth-root .inline-error {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.tvb-auth-root .inline-error.visible {
+  display: flex;
+}
+
+/* Primary Aquasmix Liquid-Glass Button */
+.tvb-auth-root .primary-aqua-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  background: linear-gradient(135deg, #56D5CC 0%, #24A99F 58%, #0E7C7B 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow:
+    0 12px 26px -8px rgba(14, 124, 123, 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.62);
+  transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), filter 240ms var(--ease);
+  margin-bottom: 10px;
+}
+
+.tvb-auth-root .primary-aqua-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow:
+    0 16px 30px -8px rgba(14, 124, 123, 0.45),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.78);
+  filter: brightness(1.03);
+}
+
+.tvb-auth-root .primary-aqua-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tvb-auth-root .primary-aqua-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.tvb-auth-root .secondary-glass-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 8px 18px -10px rgba(14, 124, 123, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  transition: all 220ms var(--ease);
+  margin-bottom: 14px;
+}
+
+.tvb-auth-root .secondary-glass-btn:hover {
+  border-color: var(--aqua-primary);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.tvb-auth-root .back-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: var(--aqua-deep);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.tvb-auth-root .back-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Inline Password Toggle Drawer */
+.tvb-auth-root .password-drawer {
+  display: none;
+  margin-bottom: 12px;
+  animation: tvbPanelFadeIn 240ms var(--ease) forwards;
+}
+
+.tvb-auth-root .password-drawer.open {
+  display: block;
+}
+
+/* Bottom Frosted Guest Container */
+.tvb-auth-root .guest-container {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(76, 201, 192, 0.11);
+  border: 1px solid var(--aqua-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.tvb-auth-root .guest-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(76, 201, 192, 0.42);
+  background: rgba(255, 255, 255, 0.90);
+  color: var(--aqua-deep);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: 7px;
+  transition: all 220ms var(--ease);
+}
+
+.tvb-auth-root .guest-btn:hover {
+  background: #FFFFFF;
+  border-color: var(--aqua-primary);
+  box-shadow: 0 6px 16px rgba(76, 201, 192, 0.22);
+}
+
+.tvb-auth-root .guest-caption {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Custom Aquasmix Checkbox */
+.tvb-auth-root .consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 6px 0 16px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tvb-auth-root .consent-input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  border-radius: 5px;
+  border: 1.5px solid var(--aqua-border);
+  background: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 180ms var(--ease);
+}
+
+.tvb-auth-root .consent-input:checked {
+  background: linear-gradient(135deg, #4CC9C0, #0E7C7B);
+  border-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
+}
+
+.tvb-auth-root .consent-link {
+  color: var(--aqua-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* =====================================================================
+   RIGHT COLUMN — LEFT-ALIGNED BRAND & VALUE SHOWCASE (CARDLESS ROWS)
+===================================================================== */
+.tvb-auth-root .brand-column {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.tvb-auth-root .brand-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.tvb-auth-root .brand-tvb {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.tvb-auth-root .brand-nexus {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.tvb-auth-root .kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--aqua-deep);
+  margin-bottom: 12px;
+}
+
+.tvb-auth-root .editorial-headline {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 4.2vw, 52px);
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--ink);
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+.tvb-auth-root .editorial-headline em {
+  font-style: italic;
+  font-weight: 700;
+  display: inline-block;
+  background: linear-gradient(135deg, #0B5E5D 0%, #0E7C7B 48%, #24A99F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tvb-auth-root .showcase-desc {
+  font-size: 14px;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  margin-bottom: 28px;
+  max-width: 430px;
+}
+
+/* Four Clean Cardless Feature Rows */
+.tvb-auth-root .feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.tvb-auth-root .feature-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.tvb-auth-root .feature-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--aqua-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--aqua-deep);
+  flex-shrink: 0;
+  box-shadow:
+    0 6px 16px -6px rgba(14, 124, 123, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Bottom Stage Pill */
+.tvb-auth-root .stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow:
+    0 10px 24px -10px rgba(14, 124, 123, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.tvb-auth-root .stage-dot {
+  color: var(--aqua-primary);
+  font-weight: 800;
+}
+
+/* =====================================================================
+   SLEEK AQUASMIX CONFIRMATION TOAST
+===================================================================== */
+.tvb-auth-root .toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.90);
+  border: 1px solid var(--aqua-primary);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 16px 36px -10px rgba(14, 124, 123, 0.28);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: all 280ms var(--ease);
+}
+
+.tvb-auth-root .toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tvb-auth-root .toast-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CC9C0, #0E7C7B);
+  box-shadow: 0 0 10px rgba(76, 201, 192, 0.8);
+  flex-shrink: 0;
+}
+
+/* =====================================================================
+   RESPONSIVE MOBILE STACK (< 900px)
+===================================================================== */
+@media (min-width: 901px) {
+  .tvb-auth-root .brand-column {
+    position: sticky;
+    top: clamp(72px, 11vh, 116px);
+    align-self: start;
+  }
+}
+
+@media (max-width: 900px) {
+  .tvb-auth-root .onboarding-shell {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 28px 20px 48px;
+    gap: 44px;
+  }
+
+  .tvb-auth-root .auth-column,
+  .tvb-auth-root .brand-column {
+    max-width: 440px;
+  }
+
+  .tvb-auth-root .brand-column {
+    position: static;
+  }
+
+  .tvb-auth-root .editorial-headline {
+    font-size: 38px;
+  }
+
+  .tvb-auth-root .holo-ambient-glow {
+    width: 520px;
+    height: 520px;
+    right: -140px;
+    opacity: 0.65;
+  }
+}
